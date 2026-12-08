@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRARAMBH – AI & Coding Ecosystem Architecture</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .page-transition {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .pillar-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+    }
+    @keyframes roverPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .rover-active {
+      animation: roverPulse 0.6s ease-in-out;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ========================================================= -->
+  <!-- TOP STICKY INSTITUTIONAL NAVIGATION BAR                   -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand Emblem & Tagline -->
+        <button onclick="navigateTo('hub')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-[#1e3a8a] text-white flex items-center justify-center shadow-sm group-hover:bg-blue-800 transition-colors shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#1e3a8a]">PRARAMBH</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-blue-50 text-[#1e3a8a] border border-blue-200">
+                AI &amp; Coding Ecosystem
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Top Pillar Navigation Pills -->
+        <nav aria-label="Pillar Navigation" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button onclick="navigateTo('hub')" data-nav="hub" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Ecosystem Hub
+          </button>
+          <button onclick="navigateTo('school')" data-nav="school" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+            1. School
+          </button>
+          <button onclick="navigateTo('college')" data-nav="college" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+            2. College
+          </button>
+          <button onclick="navigateTo('employee')" data-nav="employee" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+            3. Employee
+          </button>
+          <button onclick="navigateTo('projects')" data-nav="projects" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+            4. Projects
+          </button>
+          <button onclick="navigateTo('platform')" data-nav="platform" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+            5. Platform
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- DYNAMIC PAGE VIEWPORT CONTAINER                           -->
+  <!-- ========================================================= -->
+  <main id="app-viewport" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Injected dynamically based on active route (#hub, #school, #college, #employee, #projects, #platform) -->
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM QUICK-SWITCHER BAR (SHOWN ON SUB-PAGES)            -->
+  <!-- ========================================================= -->
+  <div id="bottom-quick-switcher" class="hidden sticky bottom-3 z-30 max-w-4xl mx-auto px-4 mb-4">
+    <div class="bg-slate-900/95 backdrop-blur-md text-white rounded-2xl px-3 py-2 shadow-xl border border-slate-700/80 flex items-center justify-between gap-2 overflow-x-auto">
+      <button onclick="navigateTo('hub')" class="shrink-0 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition-colors">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Hub
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button onclick="navigateTo('school')" data-quick="school" class="quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors">1. School</button>
+        <button onclick="navigateTo('college')" data-quick="college" class="quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors">2. College</button>
+        <button onclick="navigateTo('employee')" data-quick="employee" class="quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors">3. Employee</button>
+        <button onclick="navigateTo('projects')" data-quick="projects" class="quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors">4. Projects</button>
+        <button onclick="navigateTo('platform')" data-quick="platform" class="quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors">5. Platform</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VISION FOOTER BANNER                                      -->
+  <!-- ========================================================= -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6 pt-2">
+    <div class="rounded-full bg-[#1e3a8a] text-white px-6 py-4 shadow-md text-center">
+      <p class="font-display text-xs sm:text-sm md:text-base lg:text-lg font-extrabold tracking-wide">
+        VISION: Empowering Every Learner, Every Professional, Every Organization with AI
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- REUSABLE MODULE DETAIL MODAL                              -->
+  <!-- ========================================================= -->
+  <div id="module-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target===this) closeModuleModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden page-transition">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div>
+          <span id="mm-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1"></span>
+          <h3 id="mm-title" class="font-display text-lg font-extrabold text-slate-900"></h3>
+        </div>
+        <button onclick="closeModuleModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="mm-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/80">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Learning &amp; Execution Focus</h4>
+          <ul id="mm-points" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
+        </div>
+        <div class="rounded-2xl bg-blue-50/70 p-3.5 border border-blue-100">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] block mb-0.5">Practical Deliverable / Example</span>
+          <p id="mm-example" class="text-xs sm:text-sm text-slate-800"></p>
+        </div>
+      </div>
+      <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button onclick="closeModuleModal()" class="px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-bold hover:bg-blue-900 transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA & INTERACTIVE CONTROLLER                 -->
+  <!-- ========================================================= -->
+  <script>
+    // ===========================================================
+    // 1. STRUCTURED ECOSYSTEM DATA
+    // ===========================================================
+    const DATA = {
+      school: {
+        id: 'school',
+        number: '1',
+        title: '1. School AI / Coding Education',
+        themePrimary: '#15803d',
+        themeBg: '#f0fdf4',
+        outcomes: ['Logical Thinking', 'Problem Solving', 'Creativity', 'Digital Confidence'],
+        modules: [
+          {
+            title: 'AI Awareness',
+            icon: 'bot',
+            summary: 'Understand how machines see, hear, recognize patterns, and assist humans in daily life.',
+            bands: {
+              '1-5': 'Interactive picture stories & voice games showing smart helpers in homes and schools.',
+              '6-8': 'How sensors, training data, and pattern recognition power recommendation and vision tools.',
+              '9-12': 'Neural network intuition, algorithmic bias, deepfake awareness, and responsible AI ethics.'
+            },
+            points: ['Pattern recognition & smart sensors', 'Everyday AI examples in India', 'Digital ethics & safe AI habits'],
+            example: 'Training a classroom image classifier to separate biodegradable vs. plastic waste.'
+          },
+          {
+            title: 'Visual Coding (Prarambh)',
+            icon: 'blocks',
+            summary: 'Drag-and-drop block coding studio designed with English & Odia labels for intuitive logic building.',
+            bands: {
+              '1-5': 'Sequence puzzles, character animations, and colorful event-driven storytelling blocks.',
+              '6-8': 'Loops, conditional branching, variables, and interactive quiz game creation.',
+              '9-12': 'Dual-pane block-to-Python bridge translating visual logic directly into runnable Python.'
+            },
+            points: ['Drag-and-drop logic blocks', 'Loops, variables & conditionals', 'Bilingual English + Odia block labels'],
+            example: 'Creating an animated quiz game on Odisha’s wildlife and monuments.'
+          },
+          {
+            title: 'AI Tools for Kids',
+            icon: 'sparkles',
+            summary: 'Age-appropriate, moderated creative AI studios for storytelling, art, and speech interaction.',
+            bands: {
+              '1-5': 'Guided voice-to-picture storytelling and interactive reading companions.',
+              '6-8': 'Safe prompt-building workshops for science posters and illustrated stories.',
+              '9-12': 'Building custom voice chatbots and simple vision experiments in a guarded sandbox.'
+            },
+            points: ['Child-safe moderated sandbox', 'Guided prompt crafting', 'Voice & visual creativity'],
+            example: 'Co-creating an illustrated bilingual storybook on water conservation.'
+          },
+          {
+            title: 'Projects & Challenges',
+            icon: 'trophy',
+            summary: 'Hands-on mini-builds and inter-school challenges that turn concepts into working creations.',
+            bands: {
+              '1-5': 'Mini digital greeting cards, maze runners, and animated eco-posters.',
+              '6-8': 'Smart traffic light simulators, math quiz bots, and weather alert boards.',
+              '9-12': 'District-level AI innovation prototypes solving school and neighborhood problems.'
+            },
+            points: ['Step-by-step project starter kits', 'Inter-school coding hackathons', 'Digital student showcase portfolio'],
+            example: 'Building a smart classroom attendance & energy-saving prototype.'
+          },
+          {
+            title: 'Gamification',
+            icon: 'award',
+            summary: 'Milestone badges, XP points, daily streaks, and team quests that keep young learners motivated.',
+            bands: {
+              '1-5': 'Star collector quests, animated companion avatars, and sticker badges.',
+              '6-8': 'Logic Explorer & Junior AI Builder badges with classroom team challenges.',
+              '9-12': 'State-wide leaderboard rankings, hackathon medals, and peer mentor badges.'
+            },
+            points: ['Skill mastery badges & XP levels', 'Daily coding streaks & quests', 'Collaborative class leaderboards'],
+            example: 'Unlocking the "AI Junior Innovator" badge after completing 5 visual coding challenges.'
+          },
+          {
+            title: 'Progress & Reports',
+            icon: 'chart',
+            summary: 'Visual skill heatmaps and automated progress reports for teachers, parents, and principals.',
+            bands: {
+              '1-5': 'Visual sticker progress cards shared with parents every month.',
+              '6-8': 'Concept mastery breakdown across logic, loops, and AI awareness.',
+              '9-12': 'Comprehensive computational thinking & Python readiness transcript.'
+            },
+            points: ['Concept-wise skill tracking', 'Teacher classroom insights', 'Parent-friendly progress summaries'],
+            example: 'Automated teacher dashboard highlighting students ready for advanced challenges.'
+          }
+        ]
+      },
+
+      college: {
+        id: 'college',
+        number: '2',
+        title: '2. College AI Skills',
+        subtitle: 'Deepen Knowledge | Build Skills | Industry Ready',
+        themePrimary: '#1d4ed8',
+        themeBg: '#eff6ff',
+        outcomes: ['Technical Expertise', 'Real World Application', 'Team Collaboration', 'Innovation Mindset'],
+        modules: [
+          {
+            title: 'Programming Languages',
+            tracks: ['aiml', 'fullstack', 'datascience'],
+            summary: 'Production-grade coding mastery in Python, JavaScript/TypeScript, SQL, and Git workflows.',
+            points: ['Python for AI & scientific computing', 'Data structures & algorithmic complexity', 'Version control with Git & modular APIs'],
+            example: 'Building clean, documented Python packages and REST microservices.'
+          },
+          {
+            title: 'AI / ML Fundamentals',
+            tracks: ['aiml', 'datascience'],
+            summary: 'Mathematical foundations and hands-on training of ML, Deep Learning, NLP, and Vision models.',
+            points: ['Supervised & unsupervised learning', 'Neural networks, CNNs & Transformers', 'LLM fine-tuning & RAG architectures'],
+            example: 'Training a crop leaf disease detection model using transfer learning.'
+          },
+          {
+            title: 'Data Science',
+            tracks: ['datascience', 'aiml'],
+            summary: 'End-to-end data wrangling, statistical modeling, predictive analytics, and visual storytelling.',
+            points: ['Pandas, NumPy & SQL pipelines', 'Statistical inference & feature engineering', 'Interactive dashboards & time-series forecasting'],
+            example: 'Analyzing multi-year monsoon & reservoir datasets to forecast regional water availability.'
+          },
+          {
+            title: 'Web / App Development',
+            tracks: ['fullstack'],
+            summary: 'Full-stack product engineering to package AI models into scalable web and mobile applications.',
+            points: ['Modern React & responsive UI design', 'FastAPI / Node.js backend integration', 'Cloud containerization & CI/CD deployment'],
+            example: 'Deploying a full-stack bilingual citizen grievance portal with semantic search.'
+          },
+          {
+            title: 'AI Tools & Frameworks',
+            tracks: ['aiml', 'fullstack'],
+            summary: 'Modern AI orchestration frameworks, vector databases, prompt engineering, and MLOps workflows.',
+            points: ['PyTorch, Scikit-learn & Hugging Face', 'RAG pipelines & Vector Databases (FAISS/Chroma)', 'Model evaluation, quantization & serving'],
+            example: 'Creating a retrieval-augmented academic research assistant over university PDFs.'
+          },
+          {
+            title: 'Capstone Projects',
+            tracks: ['aiml', 'fullstack', 'datascience'],
+            summary: 'Semester-long team builds solving verified civic, industrial, or healthcare problem statements.',
+            points: ['Agile sprints with industry mentors', 'Architecture reviews & live demo days', 'End-to-end documentation & deployment'],
+            example: 'Delivering an AI-assisted rural clinic triage & symptom screening web app.'
+          },
+          {
+            title: 'Internships & Hackathons',
+            tracks: ['aiml', 'fullstack', 'datascience'],
+            summary: '36-hour hackathons, industry sprints, verified certifications, and direct placement pipelines.',
+            points: ['State & national AI hackathons', 'Industry-sponsored challenge tracks', 'Verified skill passports & recruiter matching'],
+            example: 'Securing an applied AI engineering internship after winning a civic-tech hackathon.'
+          }
+        ],
+        careerTracks: {
+          aiml: {
+            label: 'AI / ML Engineer',
+            blueprintTitle: 'Bilingual Voice & Vision Agri-Advisor',
+            blueprintDesc: 'Combines a CNN plant-disease image classifier with an Odia/English RAG advisory chatbot deployable on low-bandwidth smartphones.',
+            checklist: [
+              'Master Python, NumPy, PyTorch & Scikit-learn',
+              'Build & evaluate a RAG pipeline with Vector DB',
+              'Optimize model inference latency for cloud APIs',
+              'Complete 1 mentored AI Capstone + Hackathon'
+            ]
+          },
+          fullstack: {
+            label: 'Full-Stack AI Developer',
+            blueprintTitle: 'Smart Campus & Civic Service Portal',
+            blueprintDesc: 'End-to-end React + FastAPI web application integrating document OCR, automated ticket routing, and real-time analytics dashboards.',
+            checklist: [
+              'Build responsive frontends with modern JS/React',
+              'Design REST APIs integrating LLM & Vision endpoints',
+              'Implement authentication, SQL & vector storage',
+              'Deploy containerized AI web app to cloud'
+            ]
+          },
+          datascience: {
+            label: 'Data Scientist',
+            blueprintTitle: 'District Public Health & Resource Forecasting Engine',
+            blueprintDesc: 'Ingests multi-district public health and demographic records to detect seasonal outbreak trends and optimize medical supply allocation.',
+            checklist: [
+              'Clean & transform complex multi-source datasets in SQL/Pandas',
+              'Perform statistical hypothesis testing & feature engineering',
+              'Train time-series & gradient-boosted predictive models',
+              'Present actionable executive dashboards'
+            ]
+          }
+        }
+      },
+
+      employee: {
+        id: 'employee',
+        number: '3',
+        title: '3. Government / Private Employee AI Training',
+        subtitle: 'Upskill | Automate | Improve Productivity | Serve Better',
+        themePrimary: '#6d28d9',
+        themeBg: '#f5f3ff',
+        outcomes: ['Higher Efficiency', 'Better Decision Making', 'Cost Optimization', 'Future Ready Workforce'],
+        modules: [
+          {
+            title: 'AI for Productivity',
+            summary: 'Daily AI workflows to draft notes, summarize lengthy files, translate circulars, and prepare briefs faster.',
+            govFocus: 'Drafting cabinet/departmental notes, summarizing 100-page policy files, and bilingual English–Odia correspondence.',
+            pvtFocus: 'Executive email synthesis, client proposal drafting, meeting action-item extraction, and market research.',
+            points: ['Structured prompt engineering for work', 'Long-document & policy summarization', 'Bilingual drafting & translation'],
+            example: 'Condensing a 60-page tender or policy circular into a crisp 1-page decision memo in 2 minutes.'
+          },
+          {
+            title: 'Office Automation',
+            summary: 'Eliminating repetitive clerical work across spreadsheets, scanned forms, emails, and approval routing.',
+            govFocus: 'Automated OCR extraction from citizen scheme applications and digital register reconciliation.',
+            pvtFocus: 'Invoice data extraction, CRM lead enrichment, automated spreadsheet macros, and ticket triage.',
+            points: ['No-code document & form extraction', 'AI-assisted spreadsheet formulas & cleanup', 'Automated approval & notification flows'],
+            example: 'Extracting key fields from 500 scanned application forms into a clean Excel summary automatically.'
+          },
+          {
+            title: 'Data Analysis & Visualization',
+            summary: 'Querying departmental or business spreadsheets in plain language to generate instant visual insights.',
+            govFocus: 'Block- and district-wise scheme utilization tracking, budget variance alerts, and citizen feedback trends.',
+            pvtFocus: 'Sales funnel diagnostics, inventory turnover forecasting, and automated KPI executive dashboards.',
+            points: ['Natural-language Q&A over Excel/CSV', 'Trend & anomaly detection', 'Automated visual chart generation'],
+            example: 'Asking "Which 5 blocks showed the highest scheme adoption growth this quarter?" and getting an instant chart.'
+          },
+          {
+            title: 'AI Tools for Work',
+            summary: 'Hands-on mastery of vetted enterprise AI suites for presentations, transcription, scheduling, and SOP search.',
+            govFocus: 'Vetted e-Governance AI assistants, bilingual meeting transcription, and internal rulebook Q&A bots.',
+            pvtFocus: 'Enterprise copilots for slide creation, SOP knowledge bases, and cross-functional project tracking.',
+            points: ['Presentation & report generation', 'Voice-to-text meeting minutes', 'Internal SOP & policy search'],
+            example: 'Generating a 10-slide review deck directly from quarterly departmental performance notes.'
+          },
+          {
+            title: 'Communication & Collaboration',
+            summary: 'Clear, accessible, multilingual citizen outreach and seamless inter-team collaboration.',
+            govFocus: 'Translating public advisories accurately between English and Odia for citizen portals and SMS alerts.',
+            pvtFocus: 'Customer support response drafting, cross-regional team updates, and clarity/tone refinement.',
+            points: ['Instant English ↔ Odia translation', 'Citizen-friendly public notices', 'Collaborative knowledge workspaces'],
+            example: 'Publishing simultaneous English and Odia citizen awareness advisories with zero translation lag.'
+          },
+          {
+            title: 'Cyber Security & Digital Safety',
+            summary: 'Mandatory safeguards for data privacy, PII redaction, deepfake verification, and secure AI adoption.',
+            govFocus: 'Protecting citizen Aadhaar/PII records, classification rules for official files, and anti-phishing readiness.',
+            pvtFocus: 'Preventing source-code/IP leakage, vendor AI compliance audits, and deepfake fraud prevention.',
+            points: ['PII redaction & data privacy rules', 'Recognizing AI-generated phishing & deepfakes', 'Safe vs. restricted data governance'],
+            example: 'Using PII anonymization checklists before running aggregate analytics on departmental records.'
+          },
+          {
+            title: 'Industry Specific Use Cases',
+            summary: 'Role-tailored playbooks across public administration, healthcare, finance, education, and manufacturing.',
+            govFocus: 'Urban municipal planning, public health supply chains, agriculture extension, and revenue administration.',
+            pvtFocus: 'Banking compliance, retail demand forecasting, manufacturing predictive maintenance, and HR talent ops.',
+            points: ['Sector-specific workflow playbooks', 'Live case study simulations', 'Departmental capstone action plans'],
+            example: 'Designing a tailored 30-day AI adoption roadmap for a specific government department or enterprise unit.'
+          }
+        ],
+        workflows: {
+          district: {
+            role: 'District Administration & Governance',
+            hoursSaved: '11.5 hrs / week',
+            before: [
+              'Manually reading 40+ page departmental circulars and annexures',
+              'Translating public notices into Odia manually over 2 days',
+              'Compiling block-wise Excel reports line-by-line before review meetings'
+            ],
+            after: [
+              'AI summarizes circulars into key action points & deadlines in 60 seconds',
+              'Instant bilingual English ↔ Odia notice generation with human review',
+              'Natural-language spreadsheet queries generate block comparison charts instantly'
+            ],
+            promptTemplate: '"Summarize this policy circular into 5 bulleted action items for Block Development Officers, highlight compliance deadlines, and provide an Odia summary."'
+          },
+          grievance: {
+            role: 'Citizen Grievance & Public Support',
+            hoursSaved: '14.0 hrs / week',
+            before: [
+              'Sorting hundreds of mixed-language citizen petitions manually',
+              'Typing repetitive status replies for common scheme eligibility queries',
+              'Delayed identification of recurring civic complaints in specific wards'
+            ],
+            after: [
+              'AI auto-categorizes petitions by department, urgency, and location',
+              'Suggested bilingual replies drafted from verified SOP knowledge base',
+              'Weekly heatmap alerts leadership to recurring water/road/power hotspots'
+            ],
+            promptTemplate: '"Classify this citizen grievance by department, extract ward/village name, assess urgency, and draft a polite bilingual acknowledgement."'
+          },
+          finance: {
+            role: 'Finance, Procurement & Audit',
+            hoursSaved: '9.5 hrs / week',
+            before: [
+              'Cross-checking vendor invoices against purchase orders manually',
+              'Scanning multi-vendor tender bids across disparate PDF formats',
+              'Writing variance explanations for monthly budget utilization sheets'
+            ],
+            after: [
+              'Document AI extracts invoice line items and flags mismatches automatically',
+              'Structured comparison table generated across all tender submissions',
+              'Automated variance commentary drafted with audit-ready references'
+            ],
+            promptTemplate: '"Compare these 3 vendor quotes against our technical specification checklist and highlight any missing compliance clauses or price outliers."'
+          },
+          hr: {
+            role: 'HR, Training & Operations',
+            hoursSaved: '10.0 hrs / week',
+            before: [
+              'Manually screening hundreds of training nominations or resumes',
+              'Drafting repetitive circular memos, schedules, and onboarding guides',
+              'Collation of post-training feedback forms into summary reports'
+            ],
+            after: [
+              'AI maps candidate/staff skill profiles against role competency matrices',
+              'Role-specific onboarding kits and schedules generated in minutes',
+              'Sentiment & theme clustering across 1,000+ employee feedback responses'
+            ],
+            promptTemplate: '"Analyze these 250 employee training feedback responses, group top 5 improvement themes, and suggest 3 curriculum updates."'
+          }
+        }
+      },
+
+      projects: {
+        id: 'projects',
+        number: '4',
+        title: '4. AI Projects & Solutions',
+        subtitle: 'Innovate | Build | Solve Real World Problems',
+        themePrimary: '#be123c',
+        themeBg: '#fff1f2',
+        impactAreas: ['Education', 'Healthcare', 'Agriculture', 'Smart City', 'Environment', 'Industry', 'Governance'],
+        pipeline: [
+          {
+            step: 'Step 1',
+            title: 'Problem Identification',
+            deliverable: 'Validated Problem Dossier & KPI Charter',
+            gate: 'Domain Feasibility & Data Availability Check',
+            support: 'Field immersion workshops with government departments, MSMEs, and community leaders.',
+            details: 'Teams conduct structured root-cause analysis to ensure AI is solving a genuine, high-leverage bottleneck rather than acting as a novelty.'
+          },
+          {
+            step: 'Step 2',
+            title: 'Ideation & Research',
+            deliverable: 'System Architecture & Ethical AI Blueprint',
+            gate: 'Technical & Cost-Efficiency Design Review',
+            support: 'Mentorship from AI researchers, solution architects, and sector specialists.',
+            details: 'Selecting optimal model architectures, planning low-bandwidth/offline fallbacks, and establishing privacy and fairness guardrails.'
+          },
+          {
+            step: 'Step 3',
+            title: 'Build with AI + Code',
+            deliverable: 'Functional Minimum Viable Product (MVP)',
+            gate: 'Sprint Demo & API Integration Verification',
+            support: 'Free cloud compute credits, Prarambh Bilingual APIs, and sandboxed datasets.',
+            details: 'Rapid agile engineering combining custom code, fine-tuned models, and accessible bilingual user interfaces.'
+          },
+          {
+            step: 'Step 4',
+            title: 'Test & Improve',
+            deliverable: 'Field Pilot Report & Hardened Release',
+            gate: 'Accuracy, Security & Usability Sign-off',
+            support: 'Controlled pilot sandboxes with real end-users, QA checklists, and security audits.',
+            details: 'Iterative refinement based on field feedback, edge-case stress testing, and latency optimization.'
+          },
+          {
+            step: 'Step 5',
+            title: 'Deploy & Impact',
+            deliverable: 'Production Rollout & Socio-Economic Impact Scorecard',
+            gate: 'Scale-Up & Institutional Handover',
+            support: 'Incubation acceleration, cloud hosting, operator training, and policy integration.',
+            details: 'Scaling validated solutions across districts, institutions, and industries with continuous analytics.'
+          }
+        ],
+        solutionsBySector: {
+          Education: {
+            problem: 'Students in semi-urban and rural schools lack personalized doubt resolution and coding mentorship in Odia.',
+            solution: 'Bilingual AI Coding Tutor & Adaptive Assessment Engine integrated into school computer labs.',
+            architecture: 'Fine-tuned Bilingual LLM + Block-Code Static Analyzer + Offline-Sync LMS',
+            metric: '42% faster concept mastery across foundational logic modules'
+          },
+          Healthcare: {
+            problem: 'Primary health workers face heavy patient loads and delayed specialist screening in remote blocks.',
+            solution: 'AI-Assisted Preliminary Triage & Maternal/Child Risk Screening Mobile Companion.',
+            architecture: 'Lightweight Edge ML Risk Scoring + Odia Voice Symptom Intake + Tele-Consult Escalation',
+            metric: '3.2x faster high-risk case prioritization at primary health centers'
+          },
+          Agriculture: {
+            problem: 'Smallholder farmers suffer crop losses due to late pest detection and fragmented weather/mandi advisories.',
+            solution: 'Snap-to-Diagnose Crop Disease & Hyperlocal Odia Voice Advisory App.',
+            architecture: 'Mobile Vision CNN + Hyperlocal Weather Forecast API + Odia Speech-to-Text',
+            metric: 'Up to 25% reduction in preventable crop yield loss during pilot trials'
+          },
+          'Smart City': {
+            problem: 'Urban municipal corridors experience peak-hour traffic congestion and inefficient solid-waste collection routes.',
+            solution: 'Adaptive Traffic Signal Optimization & Dynamic Waste-Fleet Routing Platform.',
+            architecture: 'Computer Vision Traffic Density Estimator + Geospatial Route Optimizer',
+            metric: '19% reduction in average intersection wait times & 15% fuel savings'
+          },
+          Environment: {
+            problem: 'Coastal and forest ecosystems require early alerts for cyclones, flooding, and forest fire hotspots.',
+            solution: 'Multi-Sensor River Basin Flood Forecasting & Satellite Forest Anomaly Alert System.',
+            architecture: 'Time-Series Hydrological ML + Satellite Imagery Segmentation + Automated SMS Alerts',
+            metric: '6-hour earlier flood-risk warning lead time for vulnerable panchayats'
+          },
+          Industry: {
+            problem: 'Regional MSMEs and manufacturing units face unplanned machine downtime and manual quality inspection bottlenecks.',
+            solution: 'Low-Cost Acoustic/Vibration Predictive Maintenance & Vision Defect Detection Kit.',
+            architecture: 'IoT Edge Sensor Anomaly Detection + Industrial Camera Defect Classifier',
+            metric: '31% drop in unplanned equipment downtime across pilot MSMEs'
+          },
+          Governance: {
+            problem: 'Citizens struggle to navigate multi-department welfare schemes and track application bottlenecks.',
+            solution: 'Unified Conversational Welfare Eligibility Navigator & Departmental Bottleneck Analytics.',
+            architecture: 'Policy Knowledge Graph + Bilingual RAG Assistant + Executive SLA Dashboard',
+            metric: '65% reduction in incomplete scheme applications at citizen service centers'
+          }
+        }
+      },
+
+      platform: {
+        id: 'platform',
+        number: '5',
+        title: '5. Prarambh AI Ecosystem Platform',
+        subtitle: 'Unified Platform for All Levels — School, College, Workforce & Innovation',
+        themePrimary: '#0369a1',
+        themeBg: '#f0f9ff',
+        pillars: [
+          {
+            title: 'AI Tutor & Mentor',
+            summary: '24/7 Socratic AI mentor providing step-by-step hints, code debugging, and personalized learning paths.',
+            points: ['Explains "why" rather than giving away answers', 'Adapts difficulty from Class 4 to College Capstone', 'Context-aware across active coding labs'],
+            example: 'Guiding a student step-by-step to fix an off-by-one loop error in Python.'
+          },
+          {
+            title: 'Bilingual Support (English + Odia)',
+            summary: 'Seamless bilingual interface, voice interaction, and localized curriculum in both English and Odia (ଓଡ଼ିଆ).',
+            points: ['Instant toggle between English & Odia UI', 'Odia voice questions & spoken explanations', 'Dual-language technical glossary'],
+            example: 'Explaining neural networks in clear Odia while introducing standard English terms.'
+          },
+          {
+            title: 'Cloud Platform',
+            summary: 'Zero-install browser coding studios, Jupyter notebooks, and GPU sandboxes accessible from any device.',
+            points: ['Works smoothly on standard school/college PCs', 'Auto-saved cloud project workspaces', 'Pre-configured Python & AI libraries'],
+            example: 'Launching a full Python + Scikit-learn lab in 3 seconds from a web browser.'
+          },
+          {
+            title: 'LMS & Progress Tracking',
+            summary: 'Unified lifelong learning ledger tracking courses, badges, hackathons, and verified certifications.',
+            points: ['Structured role- and grade-based pathways', 'Automated coding & quiz evaluations', 'QR-verifiable digital skill certificates'],
+            example: 'A single learner passport carrying achievements from School to College and Employment.'
+          },
+          {
+            title: 'AI Tools & APIs',
+            summary: 'Managed REST APIs for Odia/English NLP, speech, vision, and document AI to power student and civic apps.',
+            points: ['Simple API keys with generous student quotas', 'Interactive API playground & Python SDKs', 'Bilingual TTS, ASR & RAG endpoints'],
+            example: 'Adding Odia voice search to a college capstone project with 10 lines of code.'
+          },
+          {
+            title: 'Secure & Safe Environment',
+            summary: 'Age-appropriate content guardrails, role-based access control, encryption, and strict PII privacy.',
+            points: ['Strict child-safety filters for school tier', 'Institutional SSO & role-based permissions', 'Automated PII redaction & audit logging'],
+            example: 'Ensuring K–12 classrooms operate inside a curated, distraction-free AI sandbox.'
+          },
+          {
+            title: 'Analytics & Insights',
+            summary: 'Real-time intelligence dashboards for educators, department heads, and policymakers.',
+            points: ['Institution & district adoption heatmaps', 'Skill-gap diagnostics & cohort benchmarks', 'Exportable impact & ROI reports'],
+            example: 'Tracking state-wide AI readiness across 1,000+ schools and colleges in real time.'
+          }
+        ],
+        tutorSamples: {
+          en: [
+            {
+              q: 'How does an AI model learn to recognize a plant disease from a leaf photo?',
+              a: 'Think of it like teaching a student with thousands of labeled flashcards:\n1. **Training Examples**: We show the model thousands of photos of healthy leaves and diseased leaves.\n2. **Pattern Detection**: The model learns visual clues like yellow spots, rust patches, or curled edges.\n3. **Testing & Prediction**: When a farmer snaps a new photo, the model compares its patterns and predicts the most likely condition with a confidence score.'
+            },
+            {
+              q: 'What is the difference between a Loop and a Conditional (If-Else) in coding?',
+              a: 'Great question! Both control how your program flows:\n• **Conditional (If-Else)** makes a *decision* once — e.g., "IF temperature > 38°C, turn on the cooling fan; ELSE keep it off."\n• **Loop (For / While)** *repeats* an action — e.g., "Check the temperature sensor every 5 minutes all day long."'
+            }
+          ],
+          or: [
+            {
+              q: 'କୋଡିଂରେ Loop ଏବଂ If-Else ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କ’ଣ? (Difference between Loop & If-Else)',
+              a: 'ବହୁତ ଭଲ ପ୍ରଶ୍ନ! ଉଭୟ ପ୍ରୋଗ୍ରାମର ଗତିକୁ ନିୟନ୍ତ୍ରଣ କରନ୍ତି:\n• **Conditional (If-Else - ନିଷ୍ପତ୍ତି)**: ଏହା ଏକ ସର୍ତ୍ତ ଯାଞ୍ଚ କରି ନିଷ୍ପତ୍ତି ନିଏ — ଯେପରିକି "ଯଦି (IF) ବର୍ଷା ହୁଏ, ତେବେ ଛତା ନିଅ, ନଚେତ୍ (ELSE) ନିଅ ନାହିଁ।"\n• **Loop (ପୁନରାବୃତ୍ତି)**: ଏହା ଗୋଟିଏ କାମକୁ ବାରମ୍ବାର କରେ — ଯେପରିକି "ପ୍ରତିଦିନ ସକାଳେ ୧୦ ଥର ଅଭ୍ୟାସ କରିବା।"'
+            },
+            {
+              q: 'କୃତ୍ରିମ ବୁଦ୍ଧିମତ୍ତା (AI) କିପରି କାମ କରେ? (How does AI work?)',
+              a: 'AI ବା କୃତ୍ରିମ ବୁଦ୍ଧିମତ୍ତା ତଥ୍ୟ (Data) ରୁ ଶିଖେ:\n୧. **ତଥ୍ୟ ସଂଗ୍ରହ**: ପ୍ରଥମେ କମ୍ପ୍ୟୁଟରକୁ ଅନେକ ଉଦାହରଣ (ଫଟୋ, ଶବ୍ଦ ବା ଲେଖା) ଦିଆଯାଏ।\n୨. **ଅଭ୍ୟାସ (Training)**: କମ୍ପ୍ୟୁଟର ସେଥିରୁ ନିୟମ ଓ ପ୍ୟାଟର୍ଣ୍ଣ ଚିହ୍ନିବା ଶିଖେ।\n୩. **ସହାୟତା**: ନୂଆ ତଥ୍ୟ ମିଳିଲେ ଏହା ସଠିକ୍ ଉତ୍ତର ବା ପରାମର୍ଶ ଦେଇପାରେ।'
+            }
+          ]
+        },
+        roleViews: {
+          student: {
+            label: 'Student View',
+            metrics: [
+              { k: 'Active Track', v: 'Visual Coding → Python AI' },
+              { k: 'Bilingual Mode', v: 'English + ଓଡ଼ିଆ Enabled' },
+              { k: 'Earned XP & Badges', v: '1,450 XP • 6 Badges' },
+              { k: 'Next Milestone', v: 'Build Weather Alert Bot' }
+            ]
+          },
+          educator: {
+            label: 'Educator / Trainer View',
+            metrics: [
+              { k: 'Assigned Cohorts', v: '4 Classes (168 Learners)' },
+              { k: 'Avg. Lab Completion', v: '88.4% (+12% this month)' },
+              { k: 'Concept Mastery', v: 'Loops: 92% • AI Ethics: 85%' },
+              { k: 'Pending Reviews', v: '9 Capstone Submissions' }
+            ]
+          },
+          admin: {
+            label: 'Institution Admin View',
+            metrics: [
+              { k: 'Onboarded Learners', v: '12,480 Active Users' },
+              { k: 'Cloud Sandbox Uptime', v: '99.94% (Zero-Install)' },
+              { k: 'Deployed AI Projects', v: '34 Civic & Campus Pilots' },
+              { k: 'Safety Compliance', v: '100% Guardrails Active' }
+            ]
+          }
+        }
+      },
+
+      roadmap: [
+        {
+          phase: 'Phase 1',
+          name: 'Foundation',
+          route: 'school',
+          title: 'School AI / Coding Education',
+          focus: 'Focus: Wide Reach',
+          timeline: '0 – 6 Months',
+          color: '#15803d',
+          bg: '#f0fdf4',
+          border: '#bbf7d0',
+          items: ['Prarambh Visual Coding Platform', 'AI Awareness Content', 'Gamification & Basic Projects', 'Teacher & Student Dashboards']
+        },
+        {
+          phase: 'Phase 2',
+          name: 'Expansion',
+          route: 'college',
+          title: 'College AI Skills',
+          focus: 'Focus: Skill Building',
+          timeline: '6 – 18 Months',
+          color: '#1d4ed8',
+          bg: '#eff6ff',
+          border: '#bfdbfe',
+          items: ['Advanced Coding & AI Courses', 'Projects, Hackathons, Internships', 'Industry Collaboration', 'Certification & Placement Support']
+        },
+        {
+          phase: 'Phase 3',
+          name: 'Integration',
+          route: 'employee',
+          title: 'Government / Private Employee Training',
+          focus: 'Focus: Workforce Enablement',
+          timeline: '18 – 30 Months',
+          color: '#6d28d9',
+          bg: '#f5f3ff',
+          border: '#ddd6fe',
+          items: ['AI for Productivity & Automation', 'Role Based Training Modules', 'Office Tools Integration', 'Reports & Impact Analytics']
+        },
+        {
+          phase: 'Phase 4',
+          name: 'Impact',
+          route: 'projects',
+          title: 'AI Projects & Solutions',
+          focus: 'Focus: Real World Impact',
+          timeline: '30 – 48+ Months',
+          color: '#be123c',
+          bg: '#fff1f2',
+          border: '#fecdd3',
+          items: ['Innovation Lab & Incubation', 'AI Solution Development', 'Deployment & Scaling', 'Social & Economic Impact']
+        }
+      ]
+    };
+
+    // ===========================================================
+    // 2. INTERACTIVE SUB-PAGE STATE
+    // ===========================================================
+    const state = {
+      route: 'hub',
+      // School simulator state
+      schoolGrade: '6-8',
+      schoolBlocks: [
+        { id: 'flag', label: 'When Green Flag Clicked', color: 'bg-amber-500', action: 'start' },
+        { id: 'vision', label: 'Sense Camera (AI Vision)', color: 'bg-emerald-600', action: 'vision' },
+        { id: 'odia', label: 'Say "ନମସ୍କାର! Smart Rover Ready" in Odia', color: 'bg-teal-600', action: 'say' }
+      ],
+      schoolXP: 150,
+      schoolStageText: 'Click "Run Visual Code" to execute your blocks!',
+      schoolRoverPos: 0,
+      // College state
+      collegeTrack: 'aiml',
+      collegeChecked: { 0: true, 1: false, 2: false, 3: false },
+      // Employee state
+      employeeSector: 'gov',
+      employeeDept: 'district',
+      // Projects state
+      projectStepIdx: 0,
+      projectSector: 'Education',
+      // Platform state
+      platformLang: 'en',
+      platformQuestionIdx: 0,
+      platformRole: 'student'
+    };
+
+    // ===========================================================
+    // 3. SVG ICON HELPER
+    // ===========================================================
+    function getIconSvg(name, cls = 'w-5 h-5') {
+      const icons = {
+        bot: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>`,
+        blocks: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg>`,
+        sparkles: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>`,
+        trophy: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+        award: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+        chart: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+        school: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+        briefcase: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+        lightbulb: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
+        cloud: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+        arrowRight: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
+        check: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+      };
+      return icons[name] || icons.sparkles;
+    }
+
+    // ===========================================================
+    // 4. ROUTER & NAVIGATION SYNC
+    // ===========================================================
+    const VALID_ROUTES = ['hub', 'school', 'college', 'employee', 'projects', 'platform'];
+
+    function navigateTo(route) {
+      if (!VALID_ROUTES.includes(route)) route = 'hub';
+      state.route = route;
+      if (window.location.hash !== `#${route}`) {
+        history.pushState(null, '', `#${route}`);
+      }
+      renderCurrentRoute();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      const target = VALID_ROUTES.includes(hash) ? hash : 'hub';
+      if (state.route !== target) {
+        state.route = target;
+        renderCurrentRoute();
+      }
+    });
+
+    function updateNavChrome() {
+      const route = state.route;
+      // Top nav pills
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        if (target === route) {
+          btn.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1e3a8a] text-white shadow-xs transition-all flex items-center gap-1.5';
+        } else {
+          btn.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all flex items-center gap-1.5';
+        }
+      });
+
+      // Bottom quick switcher
+      const quickBar = document.getElementById('bottom-quick-switcher');
+      if (route === 'hub') {
+        quickBar.classList.add('hidden');
+      } else {
+        quickBar.classList.remove('hidden');
+        document.querySelectorAll('.quick-pill').forEach(btn => {
+          const target = btn.getAttribute('data-quick');
+          if (target === route) {
+            btn.className = 'quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white text-slate-900 transition-colors';
+          } else {
+            btn.className = 'quick-pill shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-colors';
+          }
+        });
+      }
+    }
+
+    function renderCurrentRoute() {
+      updateNavChrome();
+      const viewport = document.getElementById('app-viewport');
+      switch (state.route) {
+        case 'school':
+          viewport.innerHTML = renderSchoolPage();
+          break;
+        case 'college':
+          viewport.innerHTML = renderCollegePage();
+          break;
+        case 'employee':
+          viewport.innerHTML = renderEmployeePage();
+          break;
+        case 'projects':
+          viewport.innerHTML = renderProjectsPage();
+          break;
+        case 'platform':
+          viewport.innerHTML = renderPlatformPage();
+          break;
+        default:
+          viewport.innerHTML = renderHubPage();
+      }
+    }
+
+    // ===========================================================
+    // 5. PAGE 0: ECOSYSTEM HUB (#hub)
+    // ===========================================================
+    function renderHubPage() {
+      const cards = [
+        {
+          route: 'school',
+          num: '1',
+          title: '1. School AI / Coding Education',
+          accent: '#15803d',
+          bg: '#f0fdf4',
+          border: '#bbf7d0',
+          icon: 'school',
+          cta: 'Enter School Portal'
+        },
+        {
+          route: 'college',
+          num: '2',
+          title: '2. College AI Skills',
+          accent: '#1d4ed8',
+          bg: '#eff6ff',
+          border: '#bfdbfe',
+          icon: 'award',
+          cta: 'Enter College Portal'
+        },
+        {
+          route: 'employee',
+          num: '3',
+          title: '3. Government / Private Employee AI Training',
+          accent: '#6d28d9',
+          bg: '#f5f3ff',
+          border: '#ddd6fe',
+          icon: 'briefcase',
+          cta: 'Enter Workforce Portal'
+        },
+        {
+          route: 'projects',
+          num: '4',
+          title: '4. AI Projects & Solutions',
+          accent: '#be123c',
+          bg: '#fff1f2',
+          border: '#fecdd3',
+          icon: 'lightbulb',
+          cta: 'Enter Innovation Hub'
+        }
+      ];
+
+      return `
+        <div class="page-transition space-y-8">
+          <!-- Hub Hero -->
+          <section class="text-center max-w-4xl mx-auto pt-1">
+            <h1 class="font-display text-2xl sm:text-4xl md:text-[40px] font-extrabold text-[#1e3a8a] tracking-tight leading-tight">
+              PRARAMBH – AI &amp; CODING ECOSYSTEM ARCHITECTURE
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-lg font-semibold text-slate-600">
+              From Foundations to Future:
+              <span class="text-slate-900 font-bold">Learn &rarr; Build &rarr; Innovate &rarr; Transform</span>
+            </p>
+          </section>
+
+          <!-- 4 Core Learning & Innovation Pillar Cards (2x2 Grid on Desktop) -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            ${cards.map(c => `
+              <div
+                onclick="navigateTo('${c.route}')"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' ') navigateTo('${c.route}')"
+                style="background-color: ${c.bg}; border-color: ${c.border};"
+                class="pillar-card cursor-pointer rounded-3xl border-2 p-6 shadow-xs hover:shadow-xl flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-800"
+              >
+                <div>
+                  <!-- Card Top Header -->
+                  <div class="flex items-start justify-between gap-4 mb-4">
+                    <div class="flex items-center gap-3.5">
+                      <div style="background-color: ${c.accent};" class="w-12 h-12 rounded-2xl text-white flex items-center justify-center shadow-sm shrink-0">
+                        ${getIconSvg(c.icon, 'w-6 h-6')}
+                      </div>
+                      <div>
+                        <h2 style="color: ${c.accent};" class="font-display text-lg sm:text-xl font-extrabold leading-snug">
+                          ${c.title}
+                        </h2>
+                      </div>
+                    </div>
+                    <span style="background-color: ${c.accent};" class="shrink-0 w-9 h-9 rounded-full text-white flex items-center justify-center group-hover:translate-x-1 transition-transform shadow-xs">
+                      ${getIconSvg('arrowRight', 'w-4 h-4')}
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- Card Footer: Outcomes + Enter CTA -->
+                <div class="pt-3.5 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span style="color: ${c.accent};" class="shrink-0 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider group-hover:underline">
+                    ${c.cta} &rarr;
+                  </span>
+                </div>
+              </div>
+            `).join('')}
+          </section>
+
+          <!-- 5th Pillar: Full-Width Unified Ecosystem Platform Card -->
+          <section>
+            <div
+              onclick="navigateTo('platform')"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') navigateTo('platform')"
+              style="background-color: #f0f9ff; border-color: #bae6fd;"
+              class="pillar-card cursor-pointer rounded-3xl border-2 p-6 sm:p-7 shadow-xs hover:shadow-xl group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-700"
+            >
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-4">
+                  <div class="w-13 h-13 p-3 rounded-2xl bg-[#0369a1] text-white flex items-center justify-center shadow-sm shrink-0">
+                    ${getIconSvg('cloud', 'w-7 h-7')}
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="font-display text-lg sm:text-2xl font-extrabold text-[#0369a1]">
+                        5. Prarambh AI Ecosystem Platform
+                      </h2>
+                      <span class="px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-[#0369a1] text-xs font-bold">
+                        Unified Platform for All Levels
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="self-start lg:self-center shrink-0 px-4 py-2.5 rounded-2xl bg-[#0369a1] text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 group-hover:bg-sky-800 transition-colors shadow-xs">
+                  Explore Platform &amp; Live Bilingual Tutor
+                  ${getIconSvg('arrowRight', 'w-4 h-4')}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5">
+                ${DATA.platform.pillars.map(p => `
+                  <div class="rounded-2xl bg-white/95 border border-sky-200/80 px-3 py-2.5 text-center shadow-2xs">
+                    <span class="text-xs font-bold text-slate-800 leading-snug block">${p.title}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+
+          </section>
+        </div>
+      `;
+    }
+
+    // ===========================================================
+    // 6. SUB-PAGE HEADER & OUTCOMES HELPER
+    // ===========================================================
+    function renderSubPageTop({ title, subtitle, badge, accent, bg, border, outcomes }) {
+      return `
+        <!-- Breadcrumb & Back Button -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <button onclick="navigateTo('hub')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-700 shadow-2xs transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Ecosystem Hub
+          </button>
+          <div class="text-xs font-semibold text-slate-500">
+            <button onclick="navigateTo('hub')" class="hover:underline text-slate-700">Ecosystem Hub</button>
+            <span class="mx-1.5">/</span>
+            <span style="color: ${accent};" class="font-bold">${badge}</span>
+          </div>
+        </div>
+
+        <!-- Themed Hero Banner -->
+        <section style="background-color: ${bg}; border-color: ${border};" class="rounded-3xl border-2 p-6 sm:p-8 mb-6 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+            <div>
+              <span style="background-color: ${accent};" class="inline-block px-3 py-1 rounded-full text-white text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                ${badge}
+              </span>
+              <h1 style="color: ${accent};" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+                ${title}
+              </h1>
+            </div>
+          </div>
+
+          <!-- Key Outcomes / Impact Areas Strip -->
+          <div class="rounded-2xl bg-white/90 border border-slate-200/80 p-3 flex flex-col md:flex-row items-start md:items-center gap-2.5">
+            <span style="background-color: ${accent};" class="px-3 py-1 rounded-xl text-white text-xs font-extrabold uppercase tracking-wider shrink-0">
+              ${outcomes.label}
+            </span>
+            <div class="flex flex-wrap gap-2">
+              ${outcomes.items.map(o => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/70 text-xs font-bold text-slate-800">
+                  <span style="color: ${accent};">${getIconSvg('check', 'w-3.5 h-3.5')}</span>
+                  ${o}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // ===========================================================
+    // 7. PAGE 1: SCHOOL AI / CODING EDUCATION (#school)
+    // ===========================================================
+    function renderSchoolPage() {
+      const d = DATA.school;
+      const gradeLabels = {
+        '1-5': 'Classes 1 – 5 (Early Visual Explorers)',
+        '6-8': 'Classes 6 – 8 (Logic & AI Builders)',
+        '9-12': 'Classes 9 – 12 (Python & Applied AI)'
+      };
+
+      return `
+        <div class="page-transition">
+          ${renderSubPageTop({
+            title: d.title,
+            badge: 'Pillar 1 • Phase 1 Foundation (0–6 Months)',
+            accent: d.themePrimary,
+            bg: d.themeBg,
+            border: '#bbf7d0',
+            outcomes: { label: 'Key Outcomes', items: d.outcomes }
+          })}
+
+          <!-- Grade Band Filter Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900">6 Core Learning Modules</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${Object.entries(gradeLabels).map(([key, label]) => `
+                <button
+                  onclick="setSchoolGrade('${key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${state.schoolGrade === key ? 'bg-[#15803d] text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'}"
+                >
+                  Classes ${key}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 6 Modules Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            ${d.modules.map((m, idx) => `
+              <div
+                onclick="openModuleModal('school', ${idx})"
+                class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#15803d] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#15803d] flex items-center justify-center">
+                      ${getIconSvg(m.icon, 'w-5 h-5')}
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#15803d] text-[11px] font-bold">
+                      Classes ${state.schoolGrade}
+                    </span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-slate-900 group-hover:text-[#15803d] mb-1.5">
+                    ${m.title}
+                  </h3>
+                  <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    ${m.summary}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#15803d]">
+                  <span>Inspect Activities &amp; Rubrics</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Interactive Mini Visual Block-Coding & Classroom Simulator -->
+          
+        </div>
+      `;
+    }
+
+    function setSchoolGrade(band) {
+      state.schoolGrade = band;
+      renderCurrentRoute();
+    }
+
+    function addSchoolBlock(action, label, color) {
+      if (state.schoolBlocks.length >= 8) return;
+      state.schoolBlocks.push({ id: Date.now(), action, label, color });
+      renderCurrentRoute();
+    }
+
+    function removeSchoolBlock(idx) {
+      state.schoolBlocks.splice(idx, 1);
+      renderCurrentRoute();
+    }
+
+    function resetSchoolBlocks() {
+      state.schoolBlocks = [
+        { id: 'flag', label: 'When Green Flag Clicked', color: 'bg-amber-500', action: 'start' }
+      ];
+      state.schoolRoverPos = 0;
+      state.schoolStageText = 'Workspace cleared! Add blocks and click Run.';
+      renderCurrentRoute();
+    }
+
+    function runSchoolSimulation() {
+      let steps = 0;
+      let speech = [];
+      let bonusXp = 25;
+
+      state.schoolBlocks.forEach(b => {
+        if (b.action === 'vision') speech.push('Camera Scan: Recyclable Bottle Detected (98%)');
+        if (b.action === 'odia') speech.push('ନମସ୍କାର! Smart Rover Ready!');
+        if (b.action === 'move') steps += 18;
+        if (b.action === 'xp') bonusXp += 50;
+      });
+
+      state.schoolRoverPos = (state.schoolRoverPos + steps) > 54 ? 0 : state.schoolRoverPos + steps;
+      state.schoolXP += bonusXp;
+      state.schoolStageText = speech.length ? speech.join(' • ') : 'Program executed! +' + bonusXp + ' XP earned!';
+      renderCurrentRoute();
+    }
+
+    // ===========================================================
+    // 8. PAGE 2: COLLEGE AI SKILLS (#college)
+    // ===========================================================
+    function renderCollegePage() {
+      const d = DATA.college;
+      const track = d.careerTracks[state.collegeTrack];
+      const completedCount = Object.values(state.collegeChecked).filter(Boolean).length;
+
+      return `
+        <div class="page-transition">
+          ${renderSubPageTop({
+            title: d.title,
+            badge: 'Pillar 2 • Phase 2 Expansion (6–18 Months)',
+            accent: d.themePrimary,
+            bg: d.themeBg,
+            border: '#bfdbfe',
+            outcomes: { label: 'Key Outcomes', items: d.outcomes }
+          })}
+
+          <!-- Career Track Selector & Capstone Blueprint -->
+          <section class="rounded-3xl bg-white border-2 border-blue-200 p-6 mb-7 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <h2 class="font-display text-xl font-extrabold text-slate-900 mt-1">
+                  Customize Your Industry-Readiness Pathway
+                </h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${Object.entries(d.careerTracks).map(([key, t]) => `
+                  <button
+                    onclick="setCollegeTrack('${key}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all ${state.collegeTrack === key ? 'bg-[#1d4ed8] text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-blue-50'}"
+                  >
+                    ${t.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5">
+              <!-- Sample Capstone Blueprint -->
+              <div class="lg:col-span-6 rounded-2xl bg-[#eff6ff] border border-blue-200 p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1d4ed8]">Recommended Capstone Blueprint</span>
+                  <h3 class="font-display text-lg font-extrabold text-slate-900 mt-1">${track.blueprintTitle}</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${track.blueprintDesc}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-blue-200/70 flex items-center justify-between text-xs font-bold text-[#1d4ed8]">
+                  <span>Track: ${track.label}</span>
+                  <span>Includes Cloud GPU + Mentor Review</span>
+                </div>
+              </div>
+
+              <!-- Interactive Readiness Checklist -->
+              <div class="lg:col-span-6 rounded-2xl bg-slate-50 border border-slate-200 p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Industry-Readiness Skill Checklist</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] text-xs font-extrabold">
+                    ${completedCount} / ${track.checklist.length} Ready
+                  </span>
+                </div>
+                <div class="space-y-2">
+                  ${track.checklist.map((item, i) => `
+                    <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-colors">
+                      <input
+                        type="checkbox"
+                        ${state.collegeChecked[i] ? 'checked' : ''}
+                        onchange="toggleCollegeCheck(${i})"
+                        class="w-4 h-4 rounded text-[#1d4ed8] focus:ring-blue-600"
+                      />
+                      <span class="text-xs sm:text-sm font-medium ${state.collegeChecked[i] ? 'line-through text-slate-400' : 'text-slate-800'}">
+                        ${item}
+                      </span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7 College Modules Grid -->
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="font-display text-lg font-extrabold text-slate-900">7 Core College Skill Modules</h2>
+            <span class="text-xs font-semibold text-slate-500">Highlighted modules match your selected ${track.label} track</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${d.modules.map((m, idx) => {
+              const isRecommended = m.tracks.includes(state.collegeTrack);
+              return `
+                <div
+                  onclick="openModuleModal('college', ${idx})"
+                  class="cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between group ${isRecommended ? 'bg-white border-blue-300 shadow-xs hover:border-[#1d4ed8]' : 'bg-white/75 border-slate-200 opacity-75 hover:opacity-100'}"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="w-8 h-8 rounded-xl bg-blue-50 text-[#1d4ed8] font-display font-extrabold text-sm flex items-center justify-center">
+                        ${idx + 1}
+                      </span>
+                      ${isRecommended ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] text-[10px] font-extrabold uppercase"></span>` : ''}
+                    </div>
+                    <h3 class="font-display text-base font-extrabold text-slate-900 group-hover:text-[#1d4ed8] mb-1.5">
+                      ${m.title}
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      ${m.summary}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-[#1d4ed8] flex items-center justify-between">
+                    <span>Syllabus &amp; Lab</span>
+                    <span>&rarr;</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCollegeTrack(trackKey) {
+      state.collegeTrack = trackKey;
+      renderCurrentRoute();
+    }
+
+    function toggleCollegeCheck(idx) {
+      state.collegeChecked[idx] = !state.collegeChecked[idx];
+      renderCurrentRoute();
+    }
+
+    // ===========================================================
+    // 9. PAGE 3: GOVERNMENT / PRIVATE EMPLOYEE AI TRAINING (#employee)
+    // ===========================================================
+    function renderEmployeePage() {
+      const d = DATA.employee;
+      const wf = d.workflows[state.employeeDept];
+
+      return `
+        <div class="page-transition">
+          ${renderSubPageTop({
+            title: d.title,
+            subtitle: d.subtitle,
+            badge: 'Pillar 3 • Phase 3 Integration (18–30 Months)',
+            accent: d.themePrimary,
+            bg: d.themeBg,
+            border: '#ddd6fe',
+            outcomes: { label: 'Key Outcomes', items: d.outcomes }
+          })}
+
+          <!-- Sector Toggle + 7 Employee Modules -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900">7 Workforce Upskilling Modules</h2>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+              <button
+                onclick="setEmployeeSector('gov')"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all ${state.employeeSector === 'gov' ? 'bg-[#6d28d9] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}"
+              >
+                Government &amp; Public Sector
+              </button>
+              <button
+                onclick="setEmployeeSector('pvt')"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all ${state.employeeSector === 'pvt' ? 'bg-[#6d28d9] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}"
+              >
+                Private Enterprise
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            ${d.modules.map((m, idx) => `
+              <div
+                onclick="openModuleModal('employee', ${idx})"
+                class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#6d28d9] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="w-8 h-8 rounded-xl bg-purple-50 text-[#6d28d9] font-display font-extrabold text-sm flex items-center justify-center">
+                      ${idx + 1}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-purple-50 text-[#6d28d9] text-[10px] font-bold uppercase">
+                      ${state.employeeSector === 'gov' ? 'Govt Track' : 'Enterprise'}
+                    </span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-slate-900 group-hover:text-[#6d28d9] mb-1.5">
+                    ${m.title}
+                  </h3>
+                  <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    ${m.summary}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-[#6d28d9] flex items-center justify-between">
+                  <span>Playbooks &amp; Safety</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setEmployeeSector(sec) {
+      state.employeeSector = sec;
+      renderCurrentRoute();
+    }
+
+    function setEmployeeDept(dept) {
+      state.employeeDept = dept;
+      renderCurrentRoute();
+    }
+
+    // ===========================================================
+    // 10. PAGE 4: AI PROJECTS & SOLUTIONS (#projects)
+    // ===========================================================
+    function renderProjectsPage() {
+      const d = DATA.projects;
+      const activeStep = d.pipeline[state.projectStepIdx];
+      const activeSectorData = d.solutionsBySector[state.projectSector];
+
+      return `
+        <div class="page-transition">
+          ${renderSubPageTop({
+            title: d.title,
+            subtitle: d.subtitle,
+            badge: 'Pillar 4 • Phase 4 Impact (30–48+ Months)',
+            accent: d.themePrimary,
+            bg: d.themeBg,
+            border: '#fecdd3',
+            outcomes: { label: '7 Impact Areas', items: d.impactAreas }
+          })}
+
+          <!-- 5-Stage Innovation Pipeline -->
+          <section class="rounded-3xl bg-white border-2 border-rose-200 p-6 mb-7 shadow-xs">
+            <div class="mb-4">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-[#be123c] text-[11px] font-extrabold uppercase tracking-wider">
+                End-to-End Innovation Pipeline
+              </span>
+            </div>
+
+            <!-- Horizontal Stepper Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-5">
+              ${d.pipeline.map((p, idx) => {
+                const isSelected = state.projectStepIdx === idx;
+                return `
+                  <button
+                    onclick="setProjectStep(${idx})"
+                    class="text-left p-4 rounded-2xl border-2 transition-all ${isSelected ? 'bg-[#be123c] border-[#be123c] text-white shadow-md' : 'bg-[#fff1f2] border-rose-200 text-slate-900 hover:border-[#be123c]'}"
+                  >
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider block mb-1 ${isSelected ? 'text-rose-200' : 'text-[#be123c]'}">
+                      ${p.step}
+                    </span>
+                    <span class="font-display text-sm font-extrabold leading-snug block">
+                      ${p.title}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Selected Stage Detail Panel -->
+            <div class="rounded-2xl bg-[#fff1f2] border border-rose-200 p-5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 mb-4 border-b border-rose-200/80">
+                <h3 class="font-display text-lg font-extrabold text-[#be123c]">
+                  ${activeStep.step}: ${activeStep.title}
+                </h3>
+                <span class="px-3 py-1 rounded-xl bg-white border border-rose-200 text-xs font-extrabold text-slate-800">
+                  Gate: ${activeStep.gate}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+                ${activeStep.details}
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rounded-xl bg-white p-3.5 border border-rose-200/80">
+                  <span class="text-[11px] font-extrabold uppercase text-[#be123c] block mb-0.5">Key Stage Deliverable</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-900">${activeStep.deliverable}</span>
+                </div>
+                <div class="rounded-xl bg-white p-3.5 border border-rose-200/80">
+                  <span class="text-[11px] font-extrabold uppercase text-[#be123c] block mb-0.5">Prarambh Ecosystem Support</span>
+                  <span class="text-xs sm:text-sm font-medium text-slate-800">${activeStep.support}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Interactive 7 Impact Area Showcase -->
+          <section class="rounded-3xl bg-white border border-slate-200 p-6 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+              <div>
+                <h2 class="font-display text-xl font-extrabold text-slate-900">
+                  Real-World Solution Showcase Across 7 Impact Areas
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600">Select a sector to view real problem statements, AI system architectures, and pilot impact metrics</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${d.impactAreas.map(area => `
+                  <button
+                    onclick="setProjectSector('${area}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${state.projectSector === area ? 'bg-[#be123c] text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-rose-50'}"
+                  >
+                    ${area}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div>
+                  <span class="text-xs font-bold uppercase text-slate-400 block">Challenge Addressed</span>
+                  <p class="text-sm font-semibold text-slate-800">${activeSectorData.problem}</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase text-slate-400 block">Deployed AI Solution</span>
+                  <p class="font-display text-base sm:text-lg font-extrabold text-[#be123c]">${activeSectorData.solution}</p>
+                </div>
+                <div class="inline-block px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-mono font-semibold text-slate-700">
+                  Stack: ${activeSectorData.architecture}
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 rounded-2xl bg-[#be123c] text-white p-5 text-center shadow-sm">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-200 block mb-1">
+                  Verified Pilot Outcome
+                </span>
+                <p class="font-display text-lg sm:text-xl font-extrabold leading-snug">
+                  ${activeSectorData.metric}
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function setProjectStep(idx) {
+      state.projectStepIdx = idx;
+      renderCurrentRoute();
+    }
+
+    function setProjectSector(sector) {
+      state.projectSector = sector;
+      renderCurrentRoute();
+    }
+
+    // ===========================================================
+    // 11. PAGE 5: PRARAMBH AI ECOSYSTEM PLATFORM (#platform)
+    // ===========================================================
+    function renderPlatformPage() {
+      const d = DATA.platform;
+      const samples = d.tutorSamples[state.platformLang];
+      const activeSample = samples[state.platformQuestionIdx] || samples[0];
+      const activeRole = d.roleViews[state.platformRole];
+
+      return `
+        <div class="page-transition">
+          ${renderSubPageTop({
+            title: d.title,
+            subtitle: d.subtitle,
+            badge: 'Pillar 5 • Shared Cloud & Bilingual Infrastructure',
+            accent: d.themePrimary,
+            bg: d.themeBg,
+            border: '#bae6fd',
+            outcomes: {
+              label: '7 Platform Pillars',
+              items: d.pillars.map(p => p.title)
+            }
+          })}
+
+          <!-- 7 Platform Capabilities Grid -->
+          <h2 class="font-display text-lg font-extrabold text-slate-900 mb-3">7 Core Platform Capabilities</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${d.pillars.map((p, idx) => `
+              <div
+                onclick="openModuleModal('platform', ${idx})"
+                class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#0369a1] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <span class="w-8 h-8 rounded-xl bg-sky-50 text-[#0369a1] font-display font-extrabold text-sm flex items-center justify-center mb-3">
+                    ${idx + 1}
+                  </span>
+                  <h3 class="font-display text-base font-extrabold text-slate-900 group-hover:text-[#0369a1] mb-1.5">
+                    ${p.title}
+                  </h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    ${p.summary}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-[#0369a1] flex items-center justify-between">
+                  <span>Architecture Details</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPlatformLang(lang) {
+      state.platformLang = lang;
+      state.platformQuestionIdx = 0;
+      renderCurrentRoute();
+    }
+
+    function setPlatformQuestion(idx) {
+      state.platformQuestionIdx = idx;
+      renderCurrentRoute();
+    }
+
+    function setPlatformRole(role) {
+      state.platformRole = role;
+      renderCurrentRoute();
+    }
+
+    // ===========================================================
+    // 12. MODULE DETAIL MODAL HANDLERS
+    // ===========================================================
+    function openModuleModal(sectionKey, idx) {
+      let badge = '';
+      let badgeStyle = '';
+      let item = null;
+
+      if (sectionKey === 'school') {
+        badge = '1. School AI / Coding Education';
+        badgeStyle = 'background:#dcfce7;color:#15803d;';
+        item = DATA.school.modules[idx];
+      } else if (sectionKey === 'college') {
+        badge = '2. College AI Skills';
+        badgeStyle = 'background:#dbeafe;color:#1d4ed8;';
+        item = DATA.college.modules[idx];
+      } else if (sectionKey === 'employee') {
+        badge = '3. Govt / Private Employee AI Training';
+        badgeStyle = 'background:#ede9fe;color:#6d28d9;';
+        item = DATA.employee.modules[idx];
+      } else if (sectionKey === 'platform') {
+        badge = '5. Prarambh AI Ecosystem Platform';
+        badgeStyle = 'background:#e0f2fe;color:#0369a1;';
+        item = DATA.platform.pillars[idx];
+      }
+
+      if (!item) return;
+
+      const badgeEl = document.getElementById('mm-badge');
+      badgeEl.textContent = badge;
+      badgeEl.setAttribute('style', badgeStyle);
+      document.getElementById('mm-title').textContent = item.title;
+      document.getElementById('mm-desc').textContent = item.summary;
+      document.getElementById('mm-points').innerHTML = item.points.map(pt => `
+        <li class="flex items-start gap-2">
+          <span class="text-[#1e3a8a] font-bold">&#10003;</span>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+      document.getElementById('mm-example').textContent = item.example;
+
+      const modal = document.getElementById('module-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModuleModal() {
+      const modal = document.getElementById('module-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModuleModal();
+    });
+
+    // ===========================================================
+    // 13. INITIALIZE ON LOAD
+    // ===========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '');
+      state.route = VALID_ROUTES.includes(initialHash) ? initialHash : 'hub';
+      renderCurrentRoute();
+    });
+  </script>
+</body>
+</html>
